@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPERCUT — Video Editor & Colorist</title>
+  <meta name="description" content="Video editor & colorist crafting music videos, brand films and social content that people actually finish watching." />
+  <meta property="og:title" content="HYPERCUT — Video Editor & Colorist" />
+  <meta property="og:description" content="Cuts that hit different. Music videos, brand films, reels, weddings — edited and graded to move." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <!-- intro curtain -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">H<span class="intro-cut">/</span></div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="Home">
+      <span data-brand>HYPERCUT</span><i class="brand-dot" aria-hidden="true"></i>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#photos" class="nav-link">Photos</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a class="header-admin" href="/admin" target="_blank" rel="noopener" aria-label="Admin panel" title="Admin panel">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    </a>
+    <a class="btn btn-pill header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#work">Work <em>01</em></a>
+      <a href="#photos">Photos <em>02</em></a>
+      <a href="#about">About <em>03</em></a>
+      <a href="#contact">Contact <em>04</em></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <p data-email></p>
+      <div class="socials" data-socials></div>
+      <a class="mobile-admin" href="/admin" target="_blank" rel="noopener">Admin panel ↗</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <video id="heroVideo" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <div class="hero-fallback" id="heroFallback"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-topline">
+          <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span><span data-availability></span></p>
+          <p class="hero-loc reveal" data-location></p>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle" aria-label="Cuts that hit different">
+          <span class="line"><span class="line-inner">CUTS THAT</span></span>
+          <span class="line"><span class="line-inner"><em>HIT</em> DIFFERENT.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-sub reveal" data-hero-sub></p>
+          <div class="hero-actions reveal">
+            <button class="play-btn" id="heroPlay" type="button">
+              <span class="play-btn-icon" aria-hidden="true"></span>
+              <span class="play-btn-text">Watch showreel</span>
+            </button>
+            <div class="rotator" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="rotator-svg">
+                <defs><path id="circlePath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+                <text><textPath href="#circlePath">SHOWREEL 2026 · EDIT · GRADE</textPath></text>
+              </svg>
+              <span class="rotator-arrow">↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="ticker-track" id="heroTicker"></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="section-head">
+        <div class="section-head-top">
+          <p class="label reveal"><span>(01)</span> Selected work</p>
+          <p class="section-note reveal">A few cuts from the last couple of years.<br />Turn your sound on.</p>
+        </div>
+        <h2 class="display reveal">WORK THAT<br /><em>MOVES</em> YOU.</h2>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filter work by category"></div>
+      </div>
+      <div class="work-grid" id="workGrid" aria-live="polite"></div>
+      <p class="empty-state" id="workEmpty" hidden>Nothing here yet — new work coming soon.</p>
+    </section>
+
+    <!-- ============ PHOTOS ============ -->
+    <section class="section photos" id="photos">
+      <div class="section-head">
+        <div class="section-head-top">
+          <p class="label reveal"><span>(02)</span> Off the timeline</p>
+          <p class="section-note reveal">Stills, sets and late-night edit bays.<br />Colour is a feeling.</p>
+        </div>
+        <h2 class="display reveal">BEHIND THE<br /><em>FRAMES</em>.</h2>
+      </div>
+      <div class="masonry" id="photoGrid"></div>
+      <p class="empty-state" id="photoEmpty" hidden>No photos yet.</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <div class="about-left">
+          <p class="label reveal"><span>(03)</span> The editor</p>
+          <h2 class="display reveal">STORY FIRST.<br />ALWAYS.</h2>
+          <div class="about-badge reveal" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="100" cy="100" r="64" fill="var(--lime)" />
+              <path d="M84 72 L132 100 L84 128 Z" fill="var(--ink)" />
+              <text x="100" y="24" text-anchor="middle" font-size="10" letter-spacing="3" fill="currentColor">POST · PRODUCTION</text>
+              <text x="100" y="188" text-anchor="middle" font-size="10" letter-spacing="3" fill="currentColor">BUCHAREST · WORLDWIDE</text>
+            </svg>
+          </div>
+          <div class="stats reveal" id="stats">
+            <div class="stat"><span class="stat-num" data-count="240">0</span><span class="stat-label">Projects delivered</span></div>
+            <div class="stat"><span class="stat-num" data-count="85" data-suffix="M+">0</span><span class="stat-label">Views generated</span></div>
+            <div class="stat"><span class="stat-num" data-count="9">0</span><span class="stat-label">Years cutting</span></div>
+          </div>
+        </div>
+        <div class="about-right">
+          <p class="about-text reveal" data-about></p>
+          <div class="tools reveal">
+            <p class="tools-title">Toolkit</p>
+            <ul class="tool-chips" id="toolChips">
+              <li>Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li><li>Audition</li><li>Photoshop</li><li>Frame.io</li>
+            </ul>
+          </div>
+          <div class="services reveal">
+            <div class="service"><span>01</span><h3>Editing</h3><p>Narrative, music video, commercial and social cuts with rhythm that holds attention.</p></div>
+            <div class="service"><span>02</span><h3>Colour</h3><p>Look development and full grades in DaVinci — from clean correction to full stylisation.</p></div>
+            <div class="service"><span>03</span><h3>Motion &amp; sound</h3><p>Title systems, animated graphics and sound design that glue the cut together.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-inner">
+        <p class="label reveal"><span>(04)</span> Start a project</p>
+        <h2 class="contact-title reveal">LET'S MAKE<br /><em>IT HIT.</em></h2>
+        <div class="contact-grid">
+          <div class="contact-form-wrap reveal">
+            <form id="contactForm" novalidate>
+              <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="field-row">
+                <label class="field">
+                  <span>Your name</span>
+                  <input type="text" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Jane Doe" />
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="jane@studio.com" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Project type</span>
+                <select name="subject">
+                  <option>Music video</option>
+                  <option>Brand film / commercial</option>
+                  <option>Social / reels</option>
+                  <option>Wedding film</option>
+                  <option>Colour grade only</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Tell me about it</span>
+                <textarea name="message" rows="5" required minlength="10" maxlength="2500" placeholder="What are we making? Footage volume, deadline, references…"></textarea>
+              </label>
+              <button type="submit" class="btn btn-submit" id="contactSubmit">
+                <span>Send the brief</span><span class="btn-arrow" aria-hidden="true">↗</span>
+              </button>
+              <p class="form-status" id="formStatus" role="status"></p>
+            </form>
+          </div>
+          <aside class="contact-side reveal">
+            <div class="contact-block">
+              <p class="contact-label">Email</p>
+              <a class="contact-link" data-email></a>
+            </div>
+            <div class="contact-block">
+              <p class="contact-label">WhatsApp</p>
+              <a class="contact-link" data-whatsapp></a>
+            </div>
+            <div class="contact-block">
+              <p class="contact-label">Elsewhere</p>
+              <div class="socials socials-stacked" data-socials></div>
+            </div>
+            <div class="contact-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-availability></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand brand-lg" href="#top"><span data-brand>HYPERCUT</span><i class="brand-dot" aria-hidden="true"></i></a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#work">Work</a><a href="#photos">Photos</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="socials" data-socials></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> <span data-brand>HYPERCUT</span> — <span data-tagline>Video editor & colorist</span></p>
+      <p class="footer-meta"><span data-location></span> · <a href="/admin" class="admin-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg> Admin panel</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" aria-hidden="true">
+    <div class="lb-backdrop" data-close></div>
+    <div class="lb-shell" role="document">
+      <div class="lb-topbar">
+        <p class="lb-counter" id="lbCounter"></p>
+        <button class="lb-close" id="lbClose" aria-label="Close viewer">Close <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="lb-stage" id="lbStage"></div>
+      <div class="lb-bar">
+        <button class="lb-nav" id="lbPrev" aria-label="Previous">←</button>
+        <div class="lb-meta">
+          <p class="lb-kicker" id="lbKicker"></p>
+          <h3 id="lbTitle"></h3>
+          <p class="lb-desc" id="lbDesc"></p>
+        </div>
+        <button class="lb-nav" id="lbNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

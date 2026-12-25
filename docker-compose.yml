@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SETUP_CODE: ${SETUP_CODE:-}
+      ALLOW_EMBED: ${ALLOW_EMBED:-}
+    volumes:
+      # ── your content lives HERE, outside the container ──
+      # The app runs as uid 1000, so once, before first start, run:
+      #   mkdir -p data uploads && sudo chown -R 1000:1000 data uploads
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    expose:
+      - "3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy_data:
+  caddy_config:

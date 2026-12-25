@@ -1,0 +1,37 @@
+{
+  "name": "hypercut-portfolio",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "posters": "node scripts/generate-posters.js",
+    "push-db": "node scripts/push-db.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "reset-admin": "node scripts/reset-admin.js"
+  },
+  "keywords": [
+    "portfolio",
+    "video-editor",
+    "admin",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "description": "HYPERCUT \u2014 bold video-editor portfolio with a secure admin panel",
+  "dependencies": {
+    "@upstash/redis": "^1.39.0",
+    "@vercel/blob": "^2.8.2",
+    "bcryptjs": "^3.0.3",
+    "express": "^4.22.3",
+    "helmet": "^8.3.0",
+    "multer": "^2.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}

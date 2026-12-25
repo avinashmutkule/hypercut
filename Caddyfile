@@ -1,0 +1,14 @@
+# The domain comes from SITE_DOMAIN in your .env file (see .env.example).
+# Point the domain's A record at your server IP first (DuckDNS / Cloudflare DNS
+# both work) — Caddy then fetches a free HTTPS certificate automatically.
+
+{$SITE_DOMAIN:localhost} {
+    encode zstd gzip
+
+    # Allow large video uploads (default proxy limit is too small)
+    request_body {
+        max_size 350MB
+    }
+
+    reverse_proxy app:3000
+}

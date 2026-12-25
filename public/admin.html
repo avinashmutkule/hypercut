@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — HYPERCUT</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============================= AUTH ============================= -->
+  <section class="auth" id="authView">
+    <div class="auth-art">
+      <div class="auth-art-inner">
+        <a class="auth-brand" href="/"><span data-brand>HYPERCUT</span><i></i></a>
+        <div class="auth-art-copy">
+          <p class="kicker">Control room</p>
+          <h1>YOUR WORK.<br />YOUR RULES.</h1>
+          <p class="auth-lede">Upload new cuts, swap posters, reorder the wall, read inquiries — all from one private panel.</p>
+          <ul class="auth-art-list">
+            <li><span>01</span> Upload or link videos</li>
+            <li><span>02</span> Swap posters &amp; covers</li>
+            <li><span>03</span> Curate the photo wall</li>
+            <li><span>04</span> Read project briefs</li>
+          </ul>
+        </div>
+        <p class="auth-foot">Protected by bcrypt hashing · lockout after 5 failed attempts · 8-hour sessions</p>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="auth-chip" id="authChip">Secure sign-in</span>
+          <h2 id="authTitle">Welcome back</h2>
+          <p class="auth-sub" id="authSub">Sign in to manage the site.</p>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate hidden>
+          <label class="afield">
+            <span>Username</span>
+            <input type="text" name="username" autocomplete="username" required maxlength="32" placeholder="your username" />
+          </label>
+          <label class="afield">
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input type="password" name="password" autocomplete="current-password" required maxlength="128" placeholder="••••••••••" />
+              <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <button class="abtn abtn-primary" type="submit" id="loginBtn">Sign in</button>
+          <p class="auth-msg" id="authMsg" role="alert"></p>
+        </form>
+
+        <form id="setupForm" class="auth-form" novalidate hidden>
+          <div class="setup-note">
+            <strong>First run.</strong> No admin account exists yet — create yours now. This screen disappears permanently once you do.
+          </div>
+          <label class="afield" id="setupCodeField" hidden>
+            <span>Setup code (the SETUP_CODE set on your host)</span>
+            <input type="password" name="setupCode" autocomplete="off" maxlength="200" placeholder="paste your setup code" />
+          </label>
+          <label class="afield">
+            <span>Choose a username</span>
+            <input type="text" name="username" autocomplete="username" required minlength="2" maxlength="32" placeholder="anything you like — e.g. Ana Maria" />
+          </label>
+          <label class="afield">
+            <span>Choose a password</span>
+            <div class="pw-wrap">
+              <input type="password" name="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="at least 10 characters" />
+              <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <div class="pw-meter"><span id="pwBar"></span></div>
+          <p class="pw-hint" id="pwHint">Any characters you like — just 10 or more.</p>
+          <label class="afield">
+            <span>Confirm password</span>
+            <input type="password" name="confirm" autocomplete="new-password" required maxlength="128" placeholder="repeat it" />
+          </label>
+          <button class="abtn abtn-primary" type="submit" id="setupBtn">Create admin account</button>
+          <p class="auth-msg" id="setupMsg" role="alert"></p>
+        </form>
+
+        <div class="auth-meta">
+          <a href="/">← Back to the site</a>
+          <span id="authSecurity" class="auth-secure">🔒 Encrypted in transit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PANEL ============================= -->
+  <div class="panel" id="panelView" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <a href="/"><span data-brand>HYPERCUT</span><i></i></a>
+        <span class="side-tag">Admin</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Admin">
+        <button class="side-link active" data-nav="overview"><span class="si">◧</span>Overview</button>
+        <button class="side-link" data-nav="videos"><span class="si">▶</span>Videos<span class="side-badge" id="badgeVideos">0</span></button>
+        <button class="side-link" data-nav="photos"><span class="si">▦</span>Photos<span class="side-badge" id="badgePhotos">0</span></button>
+        <button class="side-link" data-nav="messages"><span class="si">✉</span>Inbox<span class="side-badge accent" id="badgeUnread" hidden>0</span></button>
+        <button class="side-link" data-nav="settings"><span class="si">⚙</span>Site settings</button>
+        <button class="side-link" data-nav="security"><span class="si">⛨</span>Security</button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="who">
+          <span class="avatar" id="whoAvatar">A</span>
+          <div>
+            <p class="who-name" id="whoName">admin</p>
+            <p class="who-role">Administrator</p>
+          </div>
+        </div>
+        <a class="side-action" href="/" target="_blank" rel="noopener">View live site ↗</a>
+        <button class="side-action danger" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-top">
+        <div>
+          <p class="crumb" id="crumb">Dashboard / Overview</p>
+          <h1 class="ws-title" id="wsTitle">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <button class="abtn abtn-ghost mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <button class="abtn abtn-ghost" id="refreshBtn" title="Refresh data">↻ Refresh</button>
+          <button class="abtn abtn-primary" id="quickAddVideo">+ Add video</button>
+        </div>
+      </header>
+
+      <div class="ws-scroll">
+
+        <!-- OVERVIEW -->
+        <section class="page" data-page="overview">
+          <div class="stat-grid">
+            <article class="stat-card">
+              <p class="sc-label">Videos</p>
+              <p class="sc-num" id="statVideos">—</p>
+              <p class="sc-foot" id="statFeatured">Featured: —</p>
+            </article>
+            <article class="stat-card">
+              <p class="sc-label">Photos</p>
+              <p class="sc-num" id="statPhotos">—</p>
+              <p class="sc-foot">On the wall</p>
+            </article>
+            <article class="stat-card">
+              <p class="sc-label">Unread briefs</p>
+              <p class="sc-num" id="statUnread">—</p>
+              <p class="sc-foot" id="statMessages">— in inbox</p>
+            </article>
+            <article class="stat-card">
+              <p class="sc-label">Media storage</p>
+              <p class="sc-num small" id="statStorage">—</p>
+              <p class="sc-foot">Uploads folder</p>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Recent activity</h2>
+                <span class="pill">Last 8 changes</span>
+              </div>
+              <ul class="activity" id="activityList"></ul>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Quick actions</h2>
+              </div>
+              <div class="quick-grid">
+                <button class="quick" data-quick="video"><span class="q-ico">▶</span><span>Add a video<em>Upload file or paste a link</em></span></button>
+                <button class="quick" data-quick="photos"><span class="q-ico">▦</span><span>Add photos<em>Drag &amp; drop up to 20</em></span></button>
+                <button class="quick" data-quick="messages"><span class="q-ico">✉</span><span>Open inbox<em>Read project briefs</em></span></button>
+                <button class="quick" data-quick="settings"><span class="q-ico">⚙</span><span>Edit site info<em>Name, bio, contacts</em></span></button>
+              </div>
+              <div class="tipbox">
+                <p class="tip-title">Tip</p>
+                <p>Hover any video card and press <strong>★ Feature</strong> to make it the full-screen hero showreel. Changes are live instantly.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIDEOS -->
+        <section class="page" data-page="videos" hidden>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">Video wall</h2>
+              <p class="section-sub" id="videosSub">—</p>
+            </div>
+            <button class="abtn abtn-primary" id="addVideoBtn">+ Add video</button>
+          </div>
+          <div class="video-admin-grid" id="videoAdminGrid"></div>
+          <div class="empty-panel" id="videosEmpty" hidden>
+            <p class="ep-ico">▶</p>
+            <h3>No videos yet</h3>
+            <p>Add your first cut — upload an MP4/WebM file or paste a YouTube/Vimeo link.</p>
+            <button class="abtn abtn-primary" data-add-video>Add your first video</button>
+          </div>
+        </section>
+
+        <!-- PHOTOS -->
+        <section class="page" data-page="photos" hidden>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">Photo wall</h2>
+              <p class="section-sub" id="photosSub">—</p>
+            </div>
+            <button class="abtn abtn-primary" id="addPhotosBtn">+ Upload photos</button>
+          </div>
+
+          <div class="dropzone" id="photoDrop">
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden />
+            <p class="dz-ico">▦</p>
+            <p class="dz-title">Drop photos here, or <button type="button" class="dz-browse" id="photoBrowse">browse files</button></p>
+            <p class="dz-sub">JPG · PNG · WebP · GIF · AVIF — up to 20 at once</p>
+          </div>
+
+          <div class="photo-admin-grid" id="photoAdminGrid"></div>
+          <div class="empty-panel" id="photosEmpty" hidden>
+            <p class="ep-ico">▦</p>
+            <h3>No photos yet</h3>
+            <p>Drag stills, BTS shots or set photos into the area above.</p>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section class="page" data-page="messages" hidden>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">Inbox</h2>
+              <p class="section-sub" id="messagesSub">—</p>
+            </div>
+          </div>
+          <div class="inbox">
+            <div class="msg-list" id="msgList"></div>
+            <div class="msg-detail" id="msgDetail">
+              <div class="msg-empty">
+                <p class="ep-ico">✉</p>
+                <h3>Select a brief</h3>
+                <p>Pick a message on the left to read it here.</p>
+              </div>
+            </div>
+          </div>
+          <div class="empty-panel" id="messagesEmpty" hidden>
+            <p class="ep-ico">✉</p>
+            <h3>Inbox is empty</h3>
+            <p>Messages sent from the contact form will land here.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" data-page="settings" hidden>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">Site settings</h2>
+              <p class="section-sub">Everything here is live on the public site.</p>
+            </div>
+          </div>
+          <form class="settings-form" id="settingsForm">
+            <fieldset class="card fieldset">
+              <legend>Identity</legend>
+              <div class="form-grid">
+                <label class="afield"><span>Studio / brand name</span><input name="brand" maxlength="40" required /></label>
+                <label class="afield"><span>Tagline</span><input name="tagline" maxlength="80" /></label>
+              </div>
+              <label class="afield"><span>Hero headline</span><input name="heroTitle" maxlength="90" placeholder="CUTS THAT HIT DIFFERENT." /></label>
+              <p class="hint">Last word of the second line is highlighted automatically.</p>
+              <label class="afield"><span>Hero description</span><textarea name="heroSub" rows="3" maxlength="400"></textarea></label>
+              <label class="afield"><span>About text</span><textarea name="about" rows="5" maxlength="1500"></textarea></label>
+            </fieldset>
+
+            <fieldset class="card fieldset">
+              <legend>Contact</legend>
+              <div class="form-grid">
+                <label class="afield"><span>Email</span><input name="email" type="email" maxlength="120" /></label>
+                <label class="afield"><span>WhatsApp</span><input name="whatsapp" maxlength="40" placeholder="+40 700 000 000" /></label>
+                <label class="afield"><span>Location</span><input name="location" maxlength="100" /></label>
+                <label class="afield"><span>Availability line</span><input name="availability" maxlength="100" placeholder="Booking Nov – Dec 2026" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="card fieldset">
+              <legend>Social links</legend>
+              <div class="form-grid">
+                <label class="afield"><span>Instagram URL</span><input name="instagram" type="url" maxlength="300" placeholder="https://instagram.com/…" /></label>
+                <label class="afield"><span>YouTube URL</span><input name="youtube" type="url" maxlength="300" placeholder="https://youtube.com/@…" /></label>
+                <label class="afield"><span>Vimeo URL</span><input name="vimeo" type="url" maxlength="300" placeholder="https://vimeo.com/…" /></label>
+              </div>
+              <p class="hint">Leave a field empty to hide that network.</p>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="abtn abtn-primary" id="saveSettingsBtn">Save changes</button>
+              <button type="button" class="abtn abtn-ghost" id="resetSettingsBtn">Discard</button>
+              <span class="save-note" id="settingsNote"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- SECURITY -->
+        <section class="page" data-page="security" hidden>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">Security</h2>
+              <p class="section-sub">Update your credentials. Changing them signs you out of all other sessions.</p>
+            </div>
+          </div>
+          <div class="security-grid">
+            <form class="card fieldset" id="credForm">
+              <legend>Change credentials</legend>
+              <label class="afield"><span>Current password</span>
+                <div class="pw-wrap"><input type="password" name="currentPassword" autocomplete="current-password" required maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle>Show</button></div>
+              </label>
+              <label class="afield"><span>New username</span><input name="username" autocomplete="username" maxlength="32" placeholder="leave empty to keep current" /></label>
+              <label class="afield"><span>New password</span>
+                <div class="pw-wrap"><input type="password" name="newPassword" autocomplete="new-password" maxlength="128" placeholder="leave empty to keep current" /><button type="button" class="pw-toggle" data-pw-toggle>Show</button></div>
+              </label>
+              <div class="pw-meter"><span id="pwBar2"></span></div>
+              <p class="pw-hint">Any characters, at least 8. Leave blank to keep the current password.</p>
+              <label class="afield"><span>Confirm new password</span><input type="password" name="confirm" autocomplete="new-password" maxlength="128" /></label>
+              <button class="abtn abtn-primary" type="submit">Update credentials</button>
+              <p class="auth-msg" id="credMsg" role="alert"></p>
+            </form>
+
+            <div class="card fieldset">
+              <legend>Session</legend>
+              <ul class="sec-list">
+                <li><span>Password</span><strong id="secPwChanged">—</strong></li>
+                <li><span>Account</span><strong id="secSince">—</strong></li>
+                <li><span>Session length</span><strong>8 hours (rolling)</strong></li>
+                <li><span>Lockout policy</span><strong>5 fails → 15 min</strong></li>
+              </ul>
+              <div class="sec-note">🔒 Passwords are stored as bcrypt hashes (cost 12) and never logged. Admin sessions use random 256-bit tokens kept only in this browser tab.</div>
+              <button class="abtn abtn-ghost danger" id="logoutBtn2">Sign out now</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================= VIDEO MODAL ============================= -->
+  <div class="modal" id="videoModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+      <header class="modal-head">
+        <div>
+          <p class="modal-kicker" id="vmKicker">New upload</p>
+          <h2 id="vmTitle">Add a video</h2>
+        </div>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </header>
+
+      <form id="videoForm" class="modal-body">
+        <div class="src-tabs" role="tablist">
+          <button type="button" class="src-tab active" data-src="upload" role="tab" aria-selected="true">Upload a file</button>
+          <button type="button" class="src-tab" data-src="url" role="tab" aria-selected="false">Paste a link</button>
+        </div>
+
+        <div class="src-panel" data-srcpanel="upload">
+          <p class="hint cloud-note" id="cloudUploadNote" hidden>
+            ⓘ File uploads aren’t available on this host — use <strong>Paste a link</strong> with a YouTube or Vimeo URL.
+          </p>
+          <label class="filedrop" id="videoDrop">
+            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime" hidden />
+            <span class="fd-ico">▶</span>
+            <span class="fd-title" id="videoFileLabel">Drop a video file or <u>browse</u></span>
+            <span class="fd-sub">MP4 · WebM · MOV — up to 300 MB</span>
+            <video class="fd-preview" id="videoPreview" muted playsinline controls hidden></video>
+          </label>
+          <p class="hint" id="editReplaceNote" hidden>To replace the current file, choose a new one — the old file is removed automatically.</p>
+        </div>
+
+        <div class="src-panel" data-srcpanel="url" hidden>
+          <label class="afield">
+            <span>YouTube, Vimeo or direct .mp4 URL</span>
+            <input type="url" id="videoUrl" placeholder="https://youtu.be/… · https://vimeo.com/… · https://…/clip.mp4" maxlength="500" />
+          </label>
+          <p class="hint">YouTube and Vimeo play inline with a privacy-friendly embed.</p>
+        </div>
+
+        <div class="form-grid">
+          <label class="afield"><span>Title *</span><input id="videoTitle" maxlength="120" required placeholder="MIDNIGHT BLOOM" /></label>
+          <label class="afield"><span>Category</span><input id="videoCategory" maxlength="60" list="categoryList" placeholder="Music Video" /><datalist id="categoryList"></datalist></label>
+          <label class="afield"><span>Year</span><input id="videoYear" maxlength="4" inputmode="numeric" placeholder="2026" /></label>
+          <label class="afield"><span>Client</span><input id="videoClient" maxlength="80" placeholder="Nova Records" /></label>
+        </div>
+        <label class="afield"><span>Description</span><textarea id="videoDesc" rows="3" maxlength="500" placeholder="One or two lines about the cut, the grade, the brief…"></textarea></label>
+
+        <div class="poster-row">
+          <div class="poster-preview" id="posterPreview"><span>16:9<br />front pic</span></div>
+          <div class="poster-controls">
+            <p class="afield-label">Front pic / poster thumbnail</p>
+            <p class="hint">This picture is shown before the video plays. To delete a saved front pic, click “Remove front pic”, then “Save changes”.</p>
+            <div class="poster-btns">
+              <label class="abtn abtn-ghost sm">Choose image<input type="file" id="posterInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden /></label>
+              <button type="button" class="abtn abtn-ghost sm" id="posterClear">Remove front pic</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-progress" id="uploadProgress" hidden><div class="up-bar"><span id="upBar"></span></div><p id="upText">Uploading…</p></div>
+        <p class="auth-msg" id="videoMsg" role="alert"></p>
+
+        <footer class="modal-foot">
+          <button type="button" class="abtn abtn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="abtn abtn-primary" id="videoSaveBtn">Save video</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================= CAPTION MODAL ============================= -->
+  <div class="modal" id="captionModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-shell narrow" role="dialog" aria-modal="true" aria-labelledby="capTitle">
+      <header class="modal-head">
+        <div><p class="modal-kicker">Photo details</p><h2 id="capTitle">Edit caption</h2></div>
+        <button class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </header>
+      <form id="captionForm" class="modal-body">
+        <label class="afield"><span>Caption</span><input id="captionInput" maxlength="120" required /></label>
+        <p class="auth-msg" id="captionMsg" role="alert"></p>
+        <footer class="modal-foot">
+          <button type="button" class="abtn abtn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="abtn abtn-primary">Save caption</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================= CONFIRM ============================= -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-backdrop" data-confirm-cancel></div>
+    <div class="modal-shell tiny" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-body">
+        <h2 id="confirmTitle">Are you sure?</h2>
+        <p class="confirm-text" id="confirmText"></p>
+        <footer class="modal-foot">
+          <button type="button" class="abtn abtn-ghost" data-confirm-cancel>Cancel</button>
+          <button type="button" class="abtn abtn-danger" id="confirmYes">Delete</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="replaceVideoInput" accept="video/mp4,video/webm,video/quicktime" hidden />
+  <input type="file" id="replacePosterInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+  <input type="file" id="replacePhotoInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+
+  <div class="atoast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/admin-panel.js?v=chunked-5" defer></script>
+</body>
+</html>
